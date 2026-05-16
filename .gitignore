@@ -1,0 +1,21 @@
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Java build output
+*.class
+WEB-INF/classes/
+target/
+build/
+out/
+
+# Local libraries copied for Tomcat/runtime
+lib/
+WEB-INF/lib/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
