@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: eventra
+    name: eventra-apeksha-296
     runtime: docker
     plan: free
     dockerfilePath: ./Dockerfile
