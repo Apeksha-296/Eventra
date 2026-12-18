@@ -15,6 +15,13 @@ public final class DBConnection {
     private DBConnection() {}
 
     public static Connection getConnection() throws SQLException {
+        if (URL.startsWith("jdbc:h2:")) {
+            try {
+                Class.forName("org.h2.Driver");
+            } catch (ClassNotFoundException e) {
+                throw new SQLException("H2 database driver is missing from the application", e);
+            }
+        }
         if (URL.startsWith("jdbc:h2:file:")) {
             String file = URL.substring("jdbc:h2:file:".length()).split(";", 2)[0];
             Path path = Path.of(file).toAbsolutePath().getParent();
