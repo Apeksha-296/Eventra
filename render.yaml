@@ -2,14 +2,10 @@ services:
   - type: web
     name: eventra
     runtime: docker
-    plan: starter
+    plan: free
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /
-    disk:
-      name: eventra-data
-      mountPath: /data
-      sizeGB: 1
     envVars:
       - key: EVENTRA_ORGANIZER_NAME
         value: Eventra Organizer
