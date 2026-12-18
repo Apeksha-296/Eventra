@@ -1,0 +1,17 @@
+services:
+  eventra:
+    build: .
+    ports:
+      - "8081:8080"
+    environment:
+      EVENTRA_DB_URL: jdbc:h2:file:/data/eventra;DATABASE_TO_LOWER=TRUE
+      EVENTRA_DB_USER: sa
+      EVENTRA_DB_PASSWORD: ""
+      EVENTRA_ORGANIZER_NAME: ${EVENTRA_ORGANIZER_NAME:-Eventra Organizer}
+      EVENTRA_ORGANIZER_EMAIL: ${EVENTRA_ORGANIZER_EMAIL:-organizer@eventra.local}
+      EVENTRA_ORGANIZER_PASSWORD: ${EVENTRA_ORGANIZER_PASSWORD:-ChangeMe-Eventra-Local-2026!}
+    volumes:
+      - eventra-data:/data
+
+volumes:
+  eventra-data:

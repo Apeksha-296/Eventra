@@ -1,0 +1,7 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="model.User,java.util.List" %>
+<% User user=(User)session.getAttribute("user"); if(user==null || user.isOrganizer()){response.sendRedirect(request.getContextPath()+"/login?role=GENERAL_USER");return;} List<String[]> registrations=(List<String[]>)request.getAttribute("registrations"); %>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your Eventra dashboard</title><link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/eventra.css"></head><body class="success-page"><main class="success-shell"><section class="success-card"><p class="eyebrow">General user dashboard</p><h1>Welcome, <%= util.Html.escape(user.getName()) %></h1><p><a href="${pageContext.request.contextPath}/#events">Browse events</a></p>
+<% if("1".equals(request.getParameter("registered"))){ %><p role="status">Your registration has been saved.</p><% } %><h2>Your registrations</h2>
+<% if(registrations==null || registrations.isEmpty()){ %><p>No registrations yet. Choose an event to get started.</p><% } else { for(String[] row:registrations){ %><article><h3><%=util.Html.escape(row[3])%></h3><p><%=util.Html.escape(row[4])%> · <%=util.Html.escape(row[5])%></p></article><% }} %>
+<form action="${pageContext.request.contextPath}/logout" method="post"><button class="btn primary" type="submit">Sign out</button></form></section></main></body></html>

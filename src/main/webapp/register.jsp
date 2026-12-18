@@ -1,0 +1,6 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Create account | Eventra</title><link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/eventra.css"></head>
+<body class="success-page"><main class="success-shell"><section class="success-card"><p class="eyebrow">General user account</p><h1>Create your account</h1>
+<% if (request.getAttribute("errorMessage") != null) { %><p role="alert"><%= util.Html.escape(request.getAttribute("errorMessage")) %></p><% } %>
+<form action="${pageContext.request.contextPath}/register" method="post" class="event-form"><label>Name<input type="text" name="name" maxlength="120" autocomplete="name" required></label><label>Email<input type="email" name="email" maxlength="254" autocomplete="email" required></label><label>Phone<input type="tel" name="phone" maxlength="40" autocomplete="tel"></label><label>Password<input type="password" name="password" minlength="8" maxlength="200" autocomplete="new-password" required></label><button class="btn primary full" type="submit">Create account</button></form>
+<p><a href="${pageContext.request.contextPath}/login?role=GENERAL_USER">Already registered? Sign in</a></p></section></main></body></html>

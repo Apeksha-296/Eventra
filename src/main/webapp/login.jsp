@@ -1,0 +1,9 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="model.User" %>
+<% String role = request.getParameter("role"); if (!User.ORGANIZER.equals(role)) role = User.GENERAL_USER; %>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | Eventra</title><link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/eventra.css"></head>
+<body class="success-page"><main class="success-shell"><section class="success-card"><p class="eyebrow">Eventra account</p><h1><%= User.ORGANIZER.equals(role) ? "Organiser sign in" : "General user sign in" %></h1>
+<% if (request.getAttribute("errorMessage") != null) { %><p role="alert"><%= util.Html.escape(request.getAttribute("errorMessage")) %></p><% } %>
+<% if ("1".equals(request.getParameter("registered"))) { %><p>Your account is ready. Sign in to continue.</p><% } %>
+<form action="${pageContext.request.contextPath}/login" method="post" class="event-form"><input type="hidden" name="role" value="<%= role %>"><label>Email<input type="email" name="email" autocomplete="username" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><button class="btn primary full" type="submit">Sign in</button></form>
+<% if (User.GENERAL_USER.equals(role)) { %><p>New here? <a href="${pageContext.request.contextPath}/register.jsp">Create a general user account</a></p><p><a href="${pageContext.request.contextPath}/login?role=ORGANIZER">Organiser sign in</a></p><% } else { %><p><a href="${pageContext.request.contextPath}/login?role=GENERAL_USER">General user sign in</a></p><% } %><a href="${pageContext.request.contextPath}/">Back to Eventra</a></section></main></body></html>

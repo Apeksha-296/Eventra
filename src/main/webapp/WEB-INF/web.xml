@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd" version="6.0">
+    <listener><listener-class>servlets.AppStartupListener</listener-class></listener>
+    <servlet><servlet-name>RegisterServlet</servlet-name><servlet-class>servlets.RegisterServlet</servlet-class></servlet>
+    <servlet-mapping><servlet-name>RegisterServlet</servlet-name><url-pattern>/register</url-pattern></servlet-mapping>
+    <servlet><servlet-name>LoginServlet</servlet-name><servlet-class>servlets.LoginServlet</servlet-class></servlet>
+    <servlet-mapping><servlet-name>LoginServlet</servlet-name><url-pattern>/login</url-pattern></servlet-mapping>
+    <servlet><servlet-name>LogoutServlet</servlet-name><servlet-class>servlets.LogoutServlet</servlet-class></servlet>
+    <servlet-mapping><servlet-name>LogoutServlet</servlet-name><url-pattern>/logout</url-pattern></servlet-mapping>
+    <servlet><servlet-name>DashboardServlet</servlet-name><servlet-class>servlets.DashboardServlet</servlet-class></servlet>
+    <servlet-mapping><servlet-name>DashboardServlet</servlet-name><url-pattern>/dashboard</url-pattern></servlet-mapping>
+    <servlet><servlet-name>OrganizerDashboardServlet</servlet-name><servlet-class>servlets.OrganizerDashboardServlet</servlet-class></servlet>
+    <servlet-mapping><servlet-name>OrganizerDashboardServlet</servlet-name><url-pattern>/organizer-dashboard</url-pattern></servlet-mapping>
+    <servlet><servlet-name>EventRegistrationServlet</servlet-name><servlet-class>servlets.EventRegistrationServlet</servlet-class></servlet>
+    <servlet-mapping><servlet-name>EventRegistrationServlet</servlet-name><url-pattern>/event-register</url-pattern></servlet-mapping>
+    <session-config><session-timeout>30</session-timeout><cookie-config><http-only>true</http-only></cookie-config></session-config>
+    <welcome-file-list><welcome-file>index.jsp</welcome-file></welcome-file-list>
+</web-app>

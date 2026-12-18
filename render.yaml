@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: eventra
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    disk:
+      name: eventra-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: EVENTRA_ORGANIZER_NAME
+        value: Eventra Organizer
+      - key: EVENTRA_ORGANIZER_EMAIL
+        sync: false
+      - key: EVENTRA_ORGANIZER_PASSWORD
+        sync: false
+      - key: EVENTRA_DB_URL
+        value: jdbc:h2:file:/data/eventra;DATABASE_TO_LOWER=TRUE
+      - key: EVENTRA_DB_USER
+        value: sa
+      - key: EVENTRA_DB_PASSWORD
+        value: ""

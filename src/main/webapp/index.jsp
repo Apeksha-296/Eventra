@@ -1,4 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="model.User" %>
+<% User signedInUser = (User) session.getAttribute("user"); %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,6 +24,12 @@
                 <a href="#register">Register</a>
                 <a href="#analytics">Analytics</a>
                 <a href="#contact">Contact</a>
+                <% if (signedInUser == null) { %>
+                <a href="${pageContext.request.contextPath}/login?role=GENERAL_USER">User login</a>
+                <a href="${pageContext.request.contextPath}/login?role=ORGANIZER">Organiser login</a>
+                <% } else { %>
+                <a href="${pageContext.request.contextPath}/<%= signedInUser.isOrganizer() ? "organizer-dashboard" : "dashboard" %>">Dashboard</a>
+                <% } %>
             </div>
         </nav>
     </header>
@@ -178,10 +186,11 @@
                     <h2>Reserve your Eventra pass</h2>
                     <p>Pick an event, choose your payment preference, and submit a demo registration through a Java servlet.</p>
                 </div>
+                <% if (signedInUser == null || signedInUser.isOrganizer()) { %>
+                <p><a class="btn primary" href="${pageContext.request.contextPath}/login?role=GENERAL_USER">Sign in as a general user to register</a></p>
+                <% } else { %>
                 <form action="${pageContext.request.contextPath}/event-register" method="post" class="event-form">
-                    <label>Name<input type="text" name="name" placeholder="Your full name" required></label>
-                    <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
-                    <label>Phone<input type="tel" name="phone" placeholder="9876543210" required></label>
+                    <p>Registering as <strong><%= util.Html.escape(signedInUser.getName()) %></strong> (<%= util.Html.escape(signedInUser.getEmail()) %>)</p>
                     <label>Event selection
                         <select name="eventName" id="eventSelect" required>
                             <option value="">Choose event</option>
@@ -210,6 +219,7 @@
                     </label>
                     <button class="btn primary full" type="submit">Submit Registration</button>
                 </form>
+                <% } %>
             </div>
 
             <aside class="host-panel reveal">

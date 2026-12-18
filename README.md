@@ -1,29 +1,45 @@
 # Eventra
 
-Eventra is an advanced Java mini-project for event management. It includes a modern JSP frontend, servlet-based registration flow, dummy analytics, event cards, and host menu customization.
+Eventra is a Java 17 JSP/Servlet event registration app. It supports separate general user and organiser sign-ins, persistent registrations, and an organiser view of all attendee registrations.
 
-## Features
+## Roles
 
-- Modern responsive homepage with celebration/event imagery
-- Smooth scrolling and reveal animations
-- 10 dummy event cards with date, location, cost, and registration buttons
-- Event registration form with name, email, phone, event selection, and payment option
-- Java servlet confirmation flow
-- Dummy analytics dashboard for registrations, revenue, and attendance
-- Host menu studio for cuisine, catering style, dietary choices, and notes
+- General users create an account through **Create account**, then sign in and register for events. Passwords are stored as salted PBKDF2 hashes.
+- Organiser accounts are provisioned from server environment variables. Public sign-up never accepts an organiser role.
+- The organiser dashboard lists registrations; a general user sees only their own.
 
-## Run Locally
+## Run locally with Docker
 
-1. Deploy this project folder to Apache Tomcat 10.1.
-2. Start Tomcat.
-3. Open:
+Install Docker Desktop, open a terminal in this repository, then run:
 
-```text
-http://localhost:8081/EventManagementSystem/
+```powershell
+docker compose up --build
 ```
 
-If your Tomcat uses port 8080, use:
+Open [http://localhost:8081](http://localhost:8081). The local organiser account is:
 
 ```text
-http://localhost:8080/EventManagementSystem/
+Email: organizer@eventra.local
+Password: ChangeMe-Eventra-Local-2026!
 ```
+
+Change the local password by setting `EVENTRA_ORGANIZER_PASSWORD` in a `.env` file before the first startup. The default is for local development only. Docker Compose keeps the H2 database in a named volume; `docker compose down -v` deletes it.
+
+## Run without Docker
+
+Install JDK 17 and Maven 3.9+, set the organiser environment variables, then run:
+
+```powershell
+$env:EVENTRA_ORGANIZER_NAME = "Eventra Organizer"
+$env:EVENTRA_ORGANIZER_EMAIL = "organizer@example.com"
+$env:EVENTRA_ORGANIZER_PASSWORD = "use-a-long-local-password"
+mvn clean package
+```
+
+Deploy `target/ROOT.war` to Apache Tomcat 10.1. Set `EVENTRA_DB_URL` to a persistent H2 file location if you need to keep registrations between restarts. By default, local data is stored in `./data/eventra`.
+
+## Deploy to Render
+
+This repository includes a Render Blueprint (`render.yaml`) and Dockerfile. In Render, create a **Blueprint** from this GitHub repository. Set `EVENTRA_ORGANIZER_EMAIL` and a unique, long `EVENTRA_ORGANIZER_PASSWORD` when prompted. The Blueprint uses a persistent disk so registrations survive deploys. A persistent disk requires a paid Render web service plan; check Render's current pricing before creating it. After deploy, open the generated `onrender.com` URL.
+
+For another Docker host, build and run the included image, set the organiser variables, and mount persistent storage at `/data`. Do not commit `.env` files or production credentials.
